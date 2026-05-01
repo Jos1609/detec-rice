@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+web_storage/
+runs/
+yolo_cfg/
+
+data/
+
+.venv/
+venv/
+env/
+
+.DS_Store
+Thumbs.db

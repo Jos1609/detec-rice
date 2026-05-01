@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RiceLab{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  {% if session.get('user_id') %}
+  <header class="topbar">
+    <div>
+      <div class="brand">RiceLab</div>
+      <div class="subtitle">Control de pruebas de arroz</div>
+    </div>
+    <form method="post" action="{{ url_for('logout') }}">
+      <button class="ghost-button" type="submit">Cerrar sesion</button>
+    </form>
+  </header>
+  {% endif %}
+
+  <main class="page {% if not session.get('user_id') %}page-login{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

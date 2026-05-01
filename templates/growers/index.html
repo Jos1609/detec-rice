@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block title %}Arroceros | RiceLab{% endblock %}
+{% block content %}
+<section class="section-header">
+  <div>
+    <h1>Arroceros</h1>
+    <p>Registro principal de productores y acceso a sus pruebas.</p>
+  </div>
+  <a class="primary-button" href="{{ url_for('growers_new') }}">Nuevo arrocero</a>
+</section>
+
+<section class="card table-card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Codigo</th>
+        <th>Telefono</th>
+        <th>Ubicacion</th>
+        <th>Pruebas</th>
+        <th>Ultima</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for grower in growers %}
+      <tr>
+        <td><a class="row-link" href="{{ url_for('growers_show', grower_id=grower['id']) }}">{{ grower['name'] }}</a></td>
+        <td>{{ grower['code'] or '-' }}</td>
+        <td>{{ grower['phone'] or '-' }}</td>
+        <td>{{ grower['location'] or '-' }}</td>
+        <td>{{ grower['tests_count'] }}</td>
+        <td>{{ grower['last_test_at'] or '-' }}</td>
+        <td class="actions-cell">
+          <a class="ghost-link" href="{{ url_for('growers_edit', grower_id=grower['id']) }}">Editar</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7" class="empty-state">Todavia no hay arroceros registrados.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

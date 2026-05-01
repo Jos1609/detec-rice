@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Ingreso | RiceLab{% endblock %}
+{% block content %}
+<section class="login-shell">
+  <div class="login-card">
+    <h1>Ingreso</h1>
+    <p>Accede al sistema de pruebas de granos de arroz.</p>
+    <form method="post" class="stack-form">
+      <label>Usuario
+        <input type="text" name="username" required>
+      </label>
+      <label>Clave
+        <input type="password" name="password" required>
+      </label>
+      <button class="primary-button" type="submit">Entrar</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

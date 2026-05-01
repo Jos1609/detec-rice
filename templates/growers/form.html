@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}{{ 'Editar' if grower else 'Nuevo' }} arrocero{% endblock %}
+{% block content %}
+<section class="section-header">
+  <div>
+    <h1>{{ 'Editar' if grower else 'Nuevo' }} arrocero</h1>
+    <p>Completa los datos del productor.</p>
+  </div>
+  <a class="ghost-button" href="{{ url_for('growers_index') }}">Volver</a>
+</section>
+
+<section class="card form-card">
+  <form method="post" class="stack-form">
+    <label>Nombre
+      <input type="text" name="name" value="{{ grower['name'] if grower else '' }}" required>
+    </label>
+    <label>Codigo
+      <input type="text" name="code" value="{{ grower['code'] if grower else '' }}">
+    </label>
+    <label>Telefono
+      <input type="text" name="phone" value="{{ grower['phone'] if grower else '' }}">
+    </label>
+    <label>Ubicacion
+      <input type="text" name="location" value="{{ grower['location'] if grower else '' }}">
+    </label>
+    <label>Notas
+      <textarea name="notes" rows="4">{{ grower['notes'] if grower else '' }}</textarea>
+    </label>
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Guardar</button>
+    </div>
+  </form>
+
+  {% if grower %}
+  <form method="post" action="{{ url_for('growers_delete', grower_id=grower['id']) }}" onsubmit="return confirm('Eliminar este arrocero?');">
+    <button class="danger-button" type="submit">Eliminar arrocero</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

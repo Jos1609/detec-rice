@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}Nueva prueba | RiceLab{% endblock %}
+{% block content %}
+<section class="section-header">
+  <div>
+    <h1>Nueva prueba</h1>
+    <p>{{ grower['name'] }}</p>
+  </div>
+  <a class="ghost-button" href="{{ url_for('growers_show', grower_id=grower['id']) }}">Volver</a>
+</section>
+
+<section class="card form-card">
+  <form method="post" enctype="multipart/form-data" class="stack-form">
+    <label>Imagen de prueba
+      <input type="file" name="image" accept=".jpg,.jpeg,.png,.bmp,.webp" required>
+    </label>
+    <label>Confianza minima
+      <input type="number" name="confidence" min="0.2" max="0.95" step="0.01" value="{{ default_confidence }}">
+    </label>
+    <button class="primary-button" type="submit">Procesar y guardar</button>
+  </form>
+</section>
+{% endblock %}

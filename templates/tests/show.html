@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}Prueba #{{ test['id'] }} | RiceLab{% endblock %}
+{% block content %}
+<section class="section-header">
+  <div>
+    <h1>Prueba #{{ test['id'] }}</h1>
+    <p>{{ test['grower_name'] }}</p>
+  </div>
+  <a class="ghost-button" href="{{ url_for('growers_show', grower_id=test['grower_id']) }}">Volver</a>
+</section>
+
+<section class="test-grid">
+  <article class="card stats-card">
+    <h2>Resultado</h2>
+    <div class="stats">
+      <div><strong>Total:</strong> {{ test['total_count'] }}</div>
+      <div><strong>Sano:</strong> {{ test['sano_count'] }}</div>
+      <div><strong>Quebrado:</strong> {{ test['quebrado_count'] }}</div>
+      <div><strong>Tiza:</strong> {{ test['tiza_count'] }}</div>
+      <div><strong>Conf. promedio:</strong> {{ '%.2f'|format(test['average_confidence']) }}</div>
+      <div><strong>Umbral:</strong> {{ test['confidence_threshold'] }}</div>
+      <div><strong>Fecha:</strong> {{ test['created_at'] }}</div>
+    </div>
+  </article>
+
+  <article class="card image-card">
+    <h2>Imagen original</h2>
+    <a href="{{ url_for('media_uploads', filename=test['original_image']) }}" target="_blank">
+      <img class="preview-image" src="{{ url_for('media_uploads', filename=test['original_image']) }}" alt="Original">
+    </a>
+  </article>
+
+  <article class="card image-card">
+    <h2>Imagen procesada</h2>
+    <a href="{{ url_for('media_results', filename=test['annotated_image']) }}" target="_blank">
+      <img class="preview-image" src="{{ url_for('media_results', filename=test['annotated_image']) }}" alt="Resultado">
+    </a>
+  </article>
+</section>
+{% endblock %}

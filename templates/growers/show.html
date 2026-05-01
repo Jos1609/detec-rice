@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block title %}{{ grower['name'] }} | RiceLab{% endblock %}
+{% block content %}
+<section class="section-header">
+  <div>
+    <h1>{{ grower['name'] }}</h1>
+    <p>{{ grower['location'] or 'Sin ubicacion registrada' }}</p>
+  </div>
+  <div class="header-actions">
+    <a class="ghost-button" href="{{ url_for('growers_index') }}">Volver</a>
+    <a class="ghost-button" href="{{ url_for('growers_edit', grower_id=grower['id']) }}">Editar</a>
+    <a class="primary-button" href="{{ url_for('tests_new', grower_id=grower['id']) }}">Nueva prueba</a>
+  </div>
+</section>
+
+<section class="grower-grid">
+  <article class="card">
+    <h2>Datos</h2>
+    <div class="meta-list">
+      <div><strong>Codigo:</strong> {{ grower['code'] or '-' }}</div>
+      <div><strong>Telefono:</strong> {{ grower['phone'] or '-' }}</div>
+      <div><strong>Notas:</strong> {{ grower['notes'] or '-' }}</div>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2>Historial de pruebas</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Sano</th>
+          <th>Quebrado</th>
+          <th>Tiza</th>
+          <th>Imagen</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for test in tests %}
+        <tr>
+          <td><a class="row-link" href="{{ url_for('tests_show', test_id=test['id']) }}">{{ test['created_at'] }}</a></td>
+          <td>{{ test['total_count'] }}</td>
+          <td>{{ test['sano_count'] }}</td>
+          <td>{{ test['quebrado_count'] }}</td>
+          <td>{{ test['tiza_count'] }}</td>
+          <td><a class="ghost-link" href="{{ url_for('tests_show', test_id=test['id']) }}">Ver</a></td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="empty-state">Todavia no hay pruebas para este arrocero.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+{% endblock %}
